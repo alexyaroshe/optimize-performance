@@ -1,0 +1,3 @@
+*.py text eol=lf
+*.geojson -text
+*.patch text eol=lf

@@ -1,0 +1,47 @@
+--- a/src/polyline/polyline.py
++++ b/src/polyline/polyline.py
+@@ -2,13 +2,8 @@
+ A Python implementation of Google's Encoded Polyline Algorithm Format.
+ """
+ import io
+-import itertools
+ import math
+ from typing import List, Tuple
+-
+-
+-def _pcitr(iterable):
+-    return zip(iterable, itertools.islice(iterable, 1, None))
+ 
+ 
+ def _py2_round(x):
+@@ -16,10 +11,7 @@
+     return int(math.copysign(math.floor(math.fabs(x) + 0.5), x))
+ 
+ 
+-def _write(output, curr_value, prev_value, factor):
+-    curr_value = _py2_round(curr_value * factor)
+-    prev_value = _py2_round(prev_value * factor)
+-    coord = curr_value - prev_value
++def _write(output, coord):
+     coord <<= 1
+     coord = coord if coord >= 0 else ~coord
+ 
+@@ -88,11 +80,12 @@
+ 
+     output, factor = io.StringIO(), int(10 ** precision)
+ 
+-    _write(output, coordinates[0][0], 0, factor)
+-    _write(output, coordinates[0][1], 0, factor)
+-
+-    for prev, curr in _pcitr(coordinates):
+-        _write(output, curr[0], prev[0], factor)
+-        _write(output, curr[1], prev[1], factor)
++    previous_latitude = previous_longitude = 0
++    for point in coordinates:
++        latitude = _py2_round(point[0] * factor)
++        longitude = _py2_round(point[1] * factor)
++        _write(output, latitude - previous_latitude)
++        _write(output, longitude - previous_longitude)
++        previous_latitude, previous_longitude = latitude, longitude
+ 
+     return output.getvalue()

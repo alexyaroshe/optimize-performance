@@ -1,0 +1,38 @@
+--- a/src/polyline/polyline.py
++++ b/src/polyline/polyline.py
+@@ -1,7 +1,6 @@
+ """
+ A Python implementation of Google's Encoded Polyline Algorithm Format.
+ """
+-import io
+ import itertools
+ import math
+ from typing import List, Tuple
+@@ -24,10 +23,10 @@
+     coord = coord if coord >= 0 else ~coord
+ 
+     while coord >= 0x20:
+-        output.write(chr((0x20 | (coord & 0x1f)) + 63))
++        output.append((0x20 | (coord & 0x1f)) + 63)
+         coord >>= 5
+ 
+-    output.write(chr(coord + 63))
++    output.append(coord + 63)
+ 
+ 
+ def _trans(value, index):
+@@ -86,7 +85,7 @@
+     if geojson is True:
+         coordinates = [t[::-1] for t in coordinates]
+ 
+-    output, factor = io.StringIO(), int(10 ** precision)
++    output, factor = bytearray(), int(10 ** precision)
+ 
+     _write(output, coordinates[0][0], 0, factor)
+     _write(output, coordinates[0][1], 0, factor)
+@@ -95,4 +94,4 @@
+         _write(output, curr[0], prev[0], factor)
+         _write(output, curr[1], prev[1], factor)
+ 
+-    return output.getvalue()
++    return output.decode('ascii')

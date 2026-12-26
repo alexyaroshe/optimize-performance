@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 976 346" width="976" height="346" role="img" aria-labelledby="chart-title chart-desc">
+  <title id="chart-title">Time to encode 13 rivers with Polyline 2.0.5</title>
+  <desc id="chart-desc">On the repeat run, median time fell from 1.606 to 1.080 milliseconds with both changes. Each whisker shows the complete range of 12 samples.</desc>
+  <rect width="976" height="346" fill="#000"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#fff">
+    <text x="32" y="44" font-size="27" font-weight="bold">Time to encode 13 rivers</text>
+    <text x="32" y="75" font-size="17">1,147 points - median time per batch (Shorter = better)</text>
+    <text x="943" y="45" font-size="26" font-weight="bold" fill="#fff" text-anchor="end">32.8% less time</text>
+    <g font-size="15" text-anchor="middle">
+      <path d="M232 108v192" stroke="#383838"/><text x="232" y="322">0.0 ms</text>
+      <path d="M389.5 108v192" stroke="#383838"/><text x="389.5" y="322">0.5 ms</text>
+      <path d="M547 108v192" stroke="#383838"/><text x="547" y="322">1.0 ms</text>
+      <path d="M704.5 108v192" stroke="#383838"/><text x="704.5" y="322">1.5 ms</text>
+    </g>
+    <g font-size="19">
+      <g transform="translate(0 130)" font-weight="normal">
+        <text x="32" y="6">Upstream</text>
+        <rect x="232" y="-13" width="506.03" height="26" fill="#fff"/>
+        <path d="M735.16 -7v14M735.16 0H738.03" stroke="#000" stroke-width="2"/>
+        <path d="M738.03 0H754.89M754.89 -7v14" stroke="#fff" stroke-width="2"/>
+        <text x="859" y="6" text-anchor="end">1.606 ms</text>
+        <text x="943" y="6" text-anchor="end" fill="#fff">—</text>
+      </g>
+      <g transform="translate(0 179)" font-weight="normal">
+        <text x="32" y="6">Round once</text>
+        <rect x="232" y="-13" width="402.92" height="26" fill="#fff"/>
+        <path d="M629.75 -7v14M629.75 0H634.92" stroke="#000" stroke-width="2"/>
+        <path d="M634.92 0H641.36M641.36 -7v14" stroke="#fff" stroke-width="2"/>
+        <text x="859" y="6" text-anchor="end">1.279 ms</text>
+        <text x="943" y="6" text-anchor="end" fill="#fff">−20.4%</text>
+      </g>
+      <g transform="translate(0 228)" font-weight="normal">
+        <text x="32" y="6">Byte buffer</text>
+        <rect x="232" y="-13" width="444.03" height="26" fill="#fff"/>
+        <path d="M673.15 -7v14M673.15 0H676.03" stroke="#000" stroke-width="2"/>
+        <path d="M676.03 0H683.66M683.66 -7v14" stroke="#fff" stroke-width="2"/>
+        <text x="859" y="6" text-anchor="end">1.410 ms</text>
+        <text x="943" y="6" text-anchor="end" fill="#fff">−12.3%</text>
+      </g>
+      <g transform="translate(0 277)" font-weight="bold">
+        <text x="32" y="6">Both changes</text>
+        <rect x="232" y="-13" width="340.22" height="26" fill="#fff"/>
+        <path d="M566.33 -7v14M566.33 0H572.22" stroke="#000" stroke-width="2"/>
+        <path d="M572.22 0H591.94M591.94 -7v14" stroke="#fff" stroke-width="2"/>
+        <text x="859" y="6" text-anchor="end">1.080 ms</text>
+        <text x="943" y="6" text-anchor="end" fill="#fff">−32.8%</text>
+      </g>
+    </g>
+  </g>
+</svg>

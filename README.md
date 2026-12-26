@@ -1,11 +1,14 @@
 # Optimize Performance
 
-Paste this into a Codex or Claude Code project chat.
+<br>
+Paste this into a project chat.
 
 ```text
-Read the skill at https://github.com/alexyaroshe/optimize-performance
+Look at github.com/alexyaroshe/optimize-performance
 Ask me whether to run it on this project or install it for later.
 ```
+
+<br><br>
 
 This model-independent [skill](skills/optimize-performance/SKILL.md) finds bottlenecks and benchmarks fixes.
 
